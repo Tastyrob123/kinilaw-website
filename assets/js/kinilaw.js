@@ -269,3 +269,9 @@
     var a = D.querySelector('.auftakt'); if (a) a.classList.add('auf');
   });
 })();
+
+/* Bilder vorladen (Robert 09.12.2026: Bilder laden beim Scrollen nach): Safari und Chrome holen Bilder mit loading=lazy erst kurz vor dem Rand. Sobald das erste Bild fertig ist, lädt die Seite alle übrigen Bilder still im Hintergrund. */
+(function () {
+  function alle() { document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; }); }
+  if (document.readyState === 'complete') setTimeout(alle, 200); else addEventListener('load', function () { setTimeout(alle, 200); });
+})();
